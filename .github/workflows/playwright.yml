@@ -29,4 +29,6 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Run Playwright tests
-        run: npm test
+        run: xvfb-run -a npm test
+
+        

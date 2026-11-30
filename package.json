@@ -5,11 +5,30 @@
   "main": "index.js",
   "scripts": {
     "test": "playwright test",
-    "test:headed": "playwright test --headed"
+
+    "test:headed": "playwright test --headed",
+    "test:login": "playwright test Own_Palywright_Proj/tests/login.spec.js --headed",
+    "test:products": "playwright test Own_Palywright_Proj/tests/products.spec.js --headed",
+    "test:admin-theme": "playwright test Own_Palywright_Proj/tests/admin-theme.spec.js --headed",
+    "test:example": "playwright test Own_Palywright_Proj/tests/example.spec.js --headed",
+    "test:own-palywright-proj": "playwright test --project=Own_Palywright_Proj --headed",
+    "test:all": "playwright test --project=Own_Palywright_Proj --headed && playwright test --project=Own_Palywright_Proj2 --headed",
+    "test:report:html": "playwright test --project=Own_Palywright_Proj --reporter=html --headed && playwright show-report playwright-report",
+    "test:report:allure": "rimraf allure-results && playwright test --project=Own_Palywright_Proj --reporter=allure-playwright --headed && rimraf allure-report && allure generate allure-results --output allure-report && allure open allure-report",
+    "test:report:both": "rimraf allure-results && playwright test --project=Own_Palywright_Proj --reporter=html,allure-playwright --headed && rimraf allure-report && allure generate allure-results --output allure-report && concurrently --kill-others-on-fail \"playwright show-report playwright-report\" \"allure open allure-report\"",
+    "report:html": "playwright show-report playwright-report",
+    "report:allure": "rimraf allure-report && allure generate allure-results --output allure-report && allure open allure-report",
+    "report:both": "rimraf allure-report && allure generate allure-results --output allure-report && concurrently --kill-others-on-fail \"playwright show-report playwright-report\" \"allure open allure-report\""
   },
   "author": "",
   "license": "ISC",
   "dependencies": {
     "@playwright/test": "^1.65.1"
+  },
+  "devDependencies": {
+    "allure": "3.20.0",
+    "allure-playwright": "^3.15.0",
+    "concurrently": "^9.2.1",
+    "rimraf": "^5.0.10"
   }
 }
