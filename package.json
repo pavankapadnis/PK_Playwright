@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "playwright test",
+
     "test:headed": "playwright test --headed",
     "test:login": "playwright test Own_Palywright_Proj/tests/login.spec.js --headed",
     "test:products": "playwright test Own_Palywright_Proj/tests/products.spec.js --headed",

@@ -30,3 +30,5 @@ jobs:
 
       - name: Run Playwright tests
         run: xvfb-run -a npm test
+
+        
